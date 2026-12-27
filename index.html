@@ -1,158 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
-  <title>Privacy Policy</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fast Reader gizlilik politikası. Geliştirici: ai.universe.">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>Fast Reader — Gizlilik Politikası / Privacy Policy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --paper: #f6f5ef;
+      --ink: #202d29;
+      --muted: #59665f;
+      --green: #245c43;
+      --line: #d7ded4;
+      --wash: #e8eee3;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background-color: #121212;
-      color: #e0e0e0;
-      line-height: 1.6;
       margin: 0;
-      padding: 24px;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
     }
-    h1, h2 {
-      color: #4fd1c5;
+    a { color: var(--green); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    a:hover { text-decoration-thickness: 2px; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 5px; }
+    [hidden] { display: none !important; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+    .skip {
+      position: absolute; top: -80px; left: 20px;
+      padding: 10px 18px; background: white; z-index: 10;
     }
-    a {
-      color: #4fd1c5;
+    .skip:focus { top: 10px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 20px; padding-block: 25px; border-bottom: 1px solid var(--line);
     }
-    section {
-      max-width: 900px;
-      margin: auto;
+    .brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--ink); }
+    .brand svg { width: 36px; height: 36px; }
+    .brand strong { font-family: "Manrope", sans-serif; font-weight: 800; letter-spacing: -.6px; }
+    .languages { display: flex; gap: 4px; }
+    .languages button {
+      padding: 7px 12px; border: 1px solid transparent; border-radius: 5px;
+      background: transparent; color: var(--muted); cursor: pointer;
+      transition: background .2s, transform .2s;
     }
-    hr {
-      border: none;
-      border-top: 1px solid #2a2a2a;
-      margin: 40px 0;
+    .languages button[aria-pressed="true"] { background: var(--ink); color: white; }
+    .languages button:hover { background: var(--wash); color: var(--ink); }
+    .languages button:active { transform: scale(.96); }
+    .hero { padding: 65px 0 45px; position: relative; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; }
+    h1 { font-size: clamp(38px, 6vw, 70px); line-height: 1.12; letter-spacing: -2.5px; margin: 18px 0 23px; max-width: 850px; }
+    .intro { max-width: 660px; color: var(--muted); font-size: 18px; }
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 25px; margin-top: 28px; font-size: 13px; color: var(--muted); }
+    .print {
+      cursor: pointer; border: 0; background: transparent; color: var(--green);
+      padding: 5px 0; border-bottom: 1px solid var(--green);
+      transition: transform .2s;
+    }
+    .print:hover { transform: translateY(-2px); }
+    .identity {
+      display: grid; gap: 22px; padding: 28px 0;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    dl { margin: 0; }
+    dt { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    dd { margin: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+    .document { display: grid; gap: 35px; padding: 48px 0 70px; }
+    aside h2 { margin: 0 0 16px; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; }
+    aside nav { display: grid; gap: 9px; }
+    aside nav a { text-decoration: none; color: var(--muted); font-size: 13px; }
+    aside nav a:hover { color: var(--green); }
+    article section { padding: 0 0 29px; margin: 0 0 28px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+    article section:last-child { margin-bottom: 0; }
+    h2 { font-size: clamp(19px, 2vw, 23px); letter-spacing: -.5px; line-height: 1.4; margin: 0 0 13px; }
+    .number { display: inline-block; font-size: 12px; color: var(--green); width: 31px; vertical-align: middle; letter-spacing: 0; }
+    p { margin: 0 0 14px; }
+    p:last-child { margin-bottom: 0; }
+    article p { color: var(--muted); }
+    .contact { border-left: 3px solid var(--green); padding-left: 20px; }
+    footer {
+      border-top: 1px solid var(--line); padding: 24px 0 35px;
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 12px; color: var(--muted); font-size: 12px;
+    }
+    .reveal { animation: appear .6s ease both; }
+    .hero { animation-delay: .08s; }
+    .identity { animation-delay: .16s; }
+    .document { animation-delay: .24s; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (min-width: 760px) {
+      .identity { grid-template-columns: 1fr 1fr 1.5fr; }
+      .document { grid-template-columns: 225px minmax(0, 1fr); gap: 70px; }
+      aside nav { position: sticky; top: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      body { background: white; color: black; font-size: 10pt; }
+      .shell { width: 100%; }
+      header, aside, .print, footer { display: none; }
+      .hero { padding: 0 0 15px; }
+      h1 { font-size: 28pt; }
+      .intro { font-size: 11pt; }
+      .identity { grid-template-columns: 1fr 1fr 1fr; padding: 12px 0; }
+      .document { display: block; padding: 20px 0 0; }
+      article section { break-inside: avoid; padding-bottom: 12px; margin-bottom: 12px; }
+      h2 { font-size: 13pt; }
+      .reveal { animation: none; }
+      a { color: black; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">İçeriğe geç / Skip to content</a>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#main" aria-label="Fast Reader">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#245c43"/>
+          <path d="M11 12h18M11 20h13M11 28h8" stroke="#f6f5ef" stroke-width="3" stroke-linecap="round"/>
+          <path d="m26 24 4 4-4 4" stroke="#c5dfb6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong>Fast Reader</strong>
+      </a>
+      <div class="languages" role="group" aria-label="Dil / Language">
+        <button type="button" data-language="tr" aria-pressed="true">TR</button>
+        <button type="button" data-language="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
 
-<section>
+    <main id="main">
+      <div id="policy-tr" lang="tr">
+        <div class="hero reveal">
+          <div class="eyebrow">ai.universe · Fast Reader</div>
+          <h1>Gizlilik Politikası</h1>
+          <p class="intro">Bu gizlilik politikası, Fast Reader mobil uygulamasının (“Uygulama”) kullanıcı verilerini nasıl ele aldığını açıklar.</p>
+          <div class="meta">
+            <span>Son güncelleme: 2025</span>
+            <button type="button" class="print">Yazdır / PDF olarak kaydet ↗</button>
+          </div>
+        </div>
 
-<h1>Privacy Policy</h1>
-<p><strong>Last updated:</strong> 2025</p>
+        <div class="identity reveal" aria-label="Uygulama ve geliştirici bilgileri">
+          <dl><dt>Uygulama</dt><dd>Fast Reader</dd><dd>com.home.fast_reader</dd></dl>
+          <dl><dt>Geliştirici</dt><dd>ai.universe</dd><dd>Türkiye (TR)</dd></dl>
+          <dl><dt>İletişim</dt><dd><a href="mailto:ai.universe.legend@gmail.com">ai.universe.legend@gmail.com</a></dd></dl>
+        </div>
 
-<p>
-This Privacy Policy explains how the mobile application <strong>Fast Reader</strong>
-(“the App”) handles user data.
-</p>
+        <div class="document reveal">
+          <aside>
+            <h2>Bu politikada</h2>
+            <nav aria-label="Gizlilik politikası bölümleri">
+              <a href="#tr-1">01 — Veri toplama</a>
+              <a href="#tr-2">02 — Kamera ve fotoğraflar</a>
+              <a href="#tr-3">03 — Veri paylaşımı</a>
+              <a href="#tr-4">04 — Veri saklama</a>
+              <a href="#tr-5">05 — İnternet kullanımı</a>
+              <a href="#tr-6">06 — Çocukların gizliliği</a>
+              <a href="#tr-7">07 — Politika değişiklikleri</a>
+              <a href="#tr-8">08 — İletişim</a>
+            </nav>
+          </aside>
+          <article aria-label="Türkçe gizlilik politikası">
+            <section id="tr-1">
+              <h2><span class="number">01</span>Veri Toplama</h2>
+              <p>Uygulama hiçbir kişisel veya hassas kullanıcı verisini toplamaz, saklamaz, iletmez veya paylaşmaz.</p>
+            </section>
+            <section id="tr-2">
+              <h2><span class="number">02</span>Kamera ve Fotoğraflar</h2>
+              <p>Uygulama, yalnızca okuma amacıyla metin taramanıza olanak sağlamak için cihaz kamerasına veya fotoğraflara erişim isteyebilir.</p>
+              <p>Tüm görüntü işleme ve metin tanıma işlemleri yalnızca cihaz üzerinde gerçekleştirilir. Görüntüler veya çıkarılan metinler kaydedilmez, yüklenmez veya cihaz dışına iletilmez.</p>
+            </section>
+            <section id="tr-3">
+              <h2><span class="number">03</span>Veri Paylaşımı</h2>
+              <p>Uygulama herhangi bir kullanıcı verisini üçüncü taraflarla paylaşmaz. Uygulamaya entegre edilmiş reklam, analiz veya takip hizmetleri bulunmaz.</p>
+            </section>
+            <section id="tr-4">
+              <h2><span class="number">04</span>Veri Saklama</h2>
+              <p>Uygulama kullanıcı verilerini kalıcı olarak saklamaz. İşlenen içerik, uygulama kullanımı sırasında yalnızca geçici olarak bellekte bulunur.</p>
+            </section>
+            <section id="tr-5">
+              <h2><span class="number">05</span>İnternet Kullanımı</h2>
+              <p>Uygulama temel işlevleri için internet bağlantısına ihtiyaç duymaz. Hiçbir kullanıcı verisi ağ üzerinden iletilmez.</p>
+            </section>
+            <section id="tr-6">
+              <h2><span class="number">06</span>Çocukların Gizliliği</h2>
+              <p>Uygulama, 13 yaş altı çocuklar dahil olmak üzere hiçbir kullanıcıdan veri toplamaz.</p>
+            </section>
+            <section id="tr-7">
+              <h2><span class="number">07</span>Politika Değişiklikleri</h2>
+              <p>Uygulamanın işlevleri değişirse bu gizlilik politikası güncellenebilir. Tüm güncellemeler bu sayfada yayımlanır.</p>
+            </section>
+            <section id="tr-8">
+              <h2><span class="number">08</span>İletişim</h2>
+              <p>Bu gizlilik politikası hakkında sorularınız varsa geliştiriciyle aşağıdaki e-posta adresinden iletişime geçebilirsiniz.</p>
+              <div class="contact">
+                <p><strong>Geliştirici:</strong> ai.universe<br>
+                <strong>E-posta:</strong> <a href="mailto:ai.universe.legend@gmail.com">ai.universe.legend@gmail.com</a><br>
+                <strong>Web sitesi:</strong> <a href="https://github.com/aiuniverseapps">github.com/aiuniverseapps</a></p>
+              </div>
+            </section>
+          </article>
+        </div>
+      </div>
 
-<h2>1. Data Collection</h2>
-<p>
-The App does <strong>not collect, store, transmit, or share</strong> any personal or sensitive user data.
-</p>
+      <div id="policy-en" lang="en" hidden>
+        <div class="hero reveal">
+          <div class="eyebrow">ai.universe · Fast Reader</div>
+          <h1>Privacy Policy</h1>
+          <p class="intro">This Privacy Policy explains how the mobile application Fast Reader (“the App”) handles user data.</p>
+          <div class="meta">
+            <span>Last updated: 2025</span>
+            <button type="button" class="print">Print / Save as PDF ↗</button>
+          </div>
+        </div>
 
-<h2>2. Camera and Photos</h2>
-<p>
-The App may request access to the device camera or photos solely to allow users
-to scan text for reading purposes.
-</p>
-<p>
-All image processing and text recognition are performed <strong>entirely on-device</strong>.
-No images or extracted text are saved, uploaded, or transmitted outside the device.
-</p>
+        <div class="identity reveal" aria-label="Application and developer details">
+          <dl><dt>Application</dt><dd>Fast Reader</dd><dd>com.home.fast_reader</dd></dl>
+          <dl><dt>Developer</dt><dd>ai.universe</dd><dd>Türkiye (TR)</dd></dl>
+          <dl><dt>Contact</dt><dd><a href="mailto:ai.universe.legend@gmail.com">ai.universe.legend@gmail.com</a></dd></dl>
+        </div>
 
-<h2>3. Data Sharing</h2>
-<p>
-The App does <strong>not share any data</strong> with third parties.
-There are no analytics, advertising, or tracking services integrated into the App.
-</p>
+        <div class="document reveal">
+          <aside>
+            <h2>On this page</h2>
+            <nav aria-label="Privacy policy sections">
+              <a href="#en-1">01 — Data collection</a>
+              <a href="#en-2">02 — Camera and photos</a>
+              <a href="#en-3">03 — Data sharing</a>
+              <a href="#en-4">04 — Data storage</a>
+              <a href="#en-5">05 — Internet connection</a>
+              <a href="#en-6">06 — Children’s privacy</a>
+              <a href="#en-7">07 — Policy changes</a>
+              <a href="#en-8">08 — Contact</a>
+            </nav>
+          </aside>
+          <article aria-label="English privacy policy">
+            <section id="en-1">
+              <h2><span class="number">01</span>Data Collection</h2>
+              <p>The App does not collect, store, transmit, or share any personal or sensitive user data.</p>
+            </section>
+            <section id="en-2">
+              <h2><span class="number">02</span>Camera and Photos</h2>
+              <p>The App may request access to the device camera or photos solely to allow users to scan text for reading purposes.</p>
+              <p>All image processing and text recognition are performed entirely on-device. No images or extracted text are saved, uploaded, or transmitted outside the device.</p>
+            </section>
+            <section id="en-3">
+              <h2><span class="number">03</span>Data Sharing</h2>
+              <p>The App does not share any data with third parties. There are no analytics, advertising, or tracking services integrated into the App.</p>
+            </section>
+            <section id="en-4">
+              <h2><span class="number">04</span>Data Storage</h2>
+              <p>The App does not permanently store user data. Any content processed exists only temporarily in memory during app usage.</p>
+            </section>
+            <section id="en-5">
+              <h2><span class="number">05</span>Internet Connection</h2>
+              <p>The App does not require an internet connection for its core functionality. No user data is transmitted over the network.</p>
+            </section>
+            <section id="en-6">
+              <h2><span class="number">06</span>Children’s Privacy</h2>
+              <p>The App does not collect data from any users, including children under the age of 13.</p>
+            </section>
+            <section id="en-7">
+              <h2><span class="number">07</span>Changes to This Policy</h2>
+              <p>This Privacy Policy may be updated if the App’s functionality changes. Any updates will be reflected on this page.</p>
+            </section>
+            <section id="en-8">
+              <h2><span class="number">08</span>Contact</h2>
+              <p>If you have questions about this Privacy Policy, you may contact the developer using the email address below.</p>
+              <div class="contact">
+                <p><strong>Developer:</strong> ai.universe<br>
+                <strong>Email:</strong> <a href="mailto:ai.universe.legend@gmail.com">ai.universe.legend@gmail.com</a><br>
+                <strong>Website:</strong> <a href="https://github.com/aiuniverseapps">github.com/aiuniverseapps</a></p>
+              </div>
+            </section>
+          </article>
+        </div>
+      </div>
+    </main>
 
-<h2>4. Data Storage</h2>
-<p>
-The App does not permanently store user data.
-Any content processed exists only temporarily in memory during app usage.
-</p>
-
-<h2>5. Internet Connection</h2>
-<p>
-The App does not require an internet connection for its core functionality.
-No user data is transmitted over the network.
-</p>
-
-<h2>6. Children’s Privacy</h2>
-<p>
-The App does not collect data from any users, including children under the age of 13.
-</p>
-
-<h2>7. Changes to This Policy</h2>
-<p>
-This Privacy Policy may be updated if the App’s functionality changes.
-Any updates will be reflected on this page.
-</p>
-
-<h2>8. Contact</h2>
-<p>
-If you have questions about this Privacy Policy, you may contact the developer
-via the email address provided on the Google Play Store listing.
-</p>
-
-<hr>
-
-<h1>Gizlilik Politikası (Türkçe)</h1>
-
-<p>
-Bu gizlilik politikası <strong>Fast Reader</strong> mobil uygulamasının
-kullanıcı verilerini nasıl ele aldığını açıklar.
-</p>
-
-<h2>1. Veri Toplama</h2>
-<p>
-Uygulama <strong>hiçbir kişisel veya hassas veriyi toplamaz, saklamaz,
-iletmez veya paylaşmaz</strong>.
-</p>
-
-<h2>2. Kamera ve Fotoğraflar</h2>
-<p>
-Uygulama, metin tarama amacıyla cihaz kamerasına veya fotoğraflara erişim isteyebilir.
-</p>
-<p>
-Tüm görüntü işleme ve metin tanıma işlemleri <strong>yalnızca cihaz üzerinde</strong>
-gerçekleştirilir.
-Görüntüler veya çıkarılan metinler kaydedilmez ve cihaz dışına aktarılmaz.
-</p>
-
-<h2>3. Veri Paylaşımı</h2>
-<p>
-Uygulama herhangi bir kullanıcı verisini üçüncü taraflarla paylaşmaz.
-Reklam, analiz veya takip sistemleri içermez.
-</p>
-
-<h2>4. Veri Saklama</h2>
-<p>
-Uygulama kullanıcı verilerini kalıcı olarak saklamaz.
-İşlenen içerik yalnızca uygulama çalışırken geçici olarak kullanılır.
-</p>
-
-<h2>5. İnternet Kullanımı</h2>
-<p>
-Uygulama temel işlevleri için internet bağlantısına ihtiyaç duymaz.
-Herhangi bir veri ağ üzerinden gönderilmez.
-</p>
-
-<h2>6. Çocukların Gizliliği</h2>
-<p>
-Uygulama, 13 yaş altı çocuklar dahil olmak üzere hiçbir kullanıcıdan veri toplamaz.
-</p>
-
-<h2>7. Politika Değişiklikleri</h2>
-<p>
-Uygulama özellikleri değişirse gizlilik politikası güncellenebilir.
-Güncellemeler bu sayfada yayınlanır.
-</p>
-
-<h2>8. İletişim</h2>
-<p>
-Bu gizlilik politikasıyla ilgili sorularınız için Google Play Store’da belirtilen
-geliştirici e-posta adresi üzerinden iletişime geçebilirsiniz.
-</p>
-
-</section>
-
+    <footer>
+      <span>Fast Reader · ai.universe</span>
+      <a href="mailto:ai.universe.legend@gmail.com">ai.universe.legend@gmail.com</a>
+    </footer>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll("[data-language]");
+    function setLanguage(language) {
+      document.getElementById("policy-tr").hidden = language !== "tr";
+      document.getElementById("policy-en").hidden = language !== "en";
+      document.documentElement.lang = language;
+      document.title = language === "tr"
+        ? "Fast Reader — Gizlilik Politikası"
+        : "Fast Reader — Privacy Policy";
+      buttons.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+    }
+    buttons.forEach(button => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+    document.querySelectorAll(".print").forEach(button => {
+      button.addEventListener("click", () => window.print());
+    });
+    const hashLanguage = location.hash.startsWith("#en-") ? "en"
+      : location.hash.startsWith("#tr-") ? "tr" : null;
+    setLanguage(hashLanguage || "tr");
+  </script>
 </body>
 </html>
